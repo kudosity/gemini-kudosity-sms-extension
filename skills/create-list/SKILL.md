@@ -63,7 +63,8 @@ curl -s -X POST "https://api.transmitsms.com/add-to-list.json" \
 
 ## Important Notes
 
-- If a contact already exists in the list, it will be ignored (not updated). Use `/edit-list-member.json` to update existing contacts.
+- If the number is already an active contact on the list, the API rejects the request with HTTP `400` and the error code `KEY_EXISTS`. It doesn't update the existing contact. Use `/edit-list-member.json` to update existing contacts.
+- If the number has opted out, the API rejects the request with HTTP `400` and the error code `OPTOUT`.
 - Use the `countrycode` parameter to avoid formatting issues with local numbers.
 - The list can hold up to 10 custom fields beyond the default firstname and lastname.
 - Country code examples: Australia=`AU`, New Zealand=`NZ`, United Kingdom=`GB`, United States=`US`
